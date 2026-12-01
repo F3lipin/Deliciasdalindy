@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Encomendas | Delícias da Lindy</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
+
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="site-header" id="topo">
+        <div class="shell header-inner">
+
+            <a class="brand" href="#topo" aria-label="Delícias da Lindy, início">
+                <svg class="brand-mark" viewBox="0 0 40 45" fill="none" aria-hidden="true">
+                    <path d="M8 21c-2-4 1-8 5-8 1-6 11-8 14-2 6-1 9 5 6 10M8 22h25l-3 16H11L8 22Z"
+                        stroke="currentColor" stroke-width="1.7" />
+
+                    <path d="M14 26c1 3 3 3 4 0 1 3 3 3 4 0 1 3 3 3 4 0"
+                        stroke="currentColor" stroke-width="1.4" />
+
+                    <path d="M20 5c2-3 5-2 5 1s-3 4-5 5c-2-1-5-2-5-5s3-4 5-1Z"
+                        fill="currentColor" />
+                </svg>
+
+                <span>
+                    <span class="brand-name">Delícias da Lindy</span>
+                    <span class="brand-sub">CONFEITARIA ARTESANAL</span>
+                </span>
+            </a>
+
+            <nav class="nav" aria-label="Navegação principal">
+                <a href="#topo">Início</a>
+                <a href="#produtos">Produtos</a>
+                <a class="active" href="#produtos" aria-current="page">Encomendas</a>
+                <a href="#diferenciais">Sobre nós</a>
+                <a href="#contato">Contato</a>
+            </nav>
+
+            <button class="cart-pill" id="header-cart" type="button">
+                <i data-lucide="shopping-bag"></i>
+                <span>Meu pedido (<span id="header-count">0</span>)</span>
+            </button>
+
+        </div>
+    </header>
+
+
+    <main id="main-content">
+
+        <!-- BANNER PRINCIPAL -->
+        <section class="hero" aria-labelledby="hero-title">
+
+            <img
+                class="hero-photo"
+                src="https://images.pexels.com/photos/18140854/pexels-photo-18140854.jpeg"
+                alt="Bolo rosa decorado com flores sobre um suporte para festas."
+                loading="lazy"
+            >
+
+            <div class="shell hero-inner">
+
+                <div class="hero-copy">
+                    <p class="eyebrow">FAÇA SUA ENCOMENDA</p>
+
+                    <h1 id="hero-title">
+                        Monte sua encomenda
+                        <br>
+                        do seu jeito!
+                    </h1>
+
+                    <p class="hero-description">
+                        Selecione os produtos e as quantidades desejadas.
+                        <br>
+                        É simples, rápido e delicioso!
+                    </p>
+                </div>
+
+                <span class="hero-heart" aria-hidden="true">
+                    <i data-lucide="heart"></i>
+                </span>
+
+            </div>
+        </section>
+
+
+        <!-- ÁREA DE PRODUTOS E RESUMO -->
+        <section class="shell content" id="shopping-section">
+
+            <div id="produtos">
+
+                <h2 class="section-title">Escolha seus produtos</h2>
+
+                <p class="section-subtitle">
+                    Selecione a quantidade de cada item desejado.
+                </p>
+
+                <div class="products" id="product-grid"></div>
+
+            </div>
+
+
+            <!-- RESUMO DO PEDIDO -->
+            <aside class="summary" id="resumo" aria-labelledby="summary-title">
+
+                <h2 id="summary-title">
+                    <i data-lucide="shopping-bag"></i>
+                    Resumo do pedido
+                </h2>
+
+                <div class="summary-list" id="summary-list" aria-live="polite">
+                    <p class="empty">Sua seleção aparecerá aqui!</p>
+                </div>
+
+                <div class="total-line">
+                    <span>Total</span>
+                    <strong id="total">R$ 0,00</strong>
+                </div>
+
+                <button id="continue-button" class="primary" type="button">
+                    Continuar
+                    <i data-lucide="arrow-right"></i>
+                </button>
+
+
+                <div class="notes">
+
+                    <div class="note">
+                        <i data-lucide="map-pin"></i>
+
+                        <div>
+                            <b>Retirada ou entrega</b>
+                            <span>Escolha a data desejada na próxima etapa.</span>
+                        </div>
+                    </div>
+
+                    <div class="note">
+                        <i data-lucide="heart"></i>
+
+                        <div>
+                            <b>Observações</b>
+                            <span>Você poderá adicionar observações na próxima etapa.</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </section>
+
+
+        <!-- REVISÃO DO PEDIDO -->
+        <section class="shell review" id="revisao" aria-labelledby="review-title">
+
+            <p class="eyebrow">SUA ENCOMENDA</p>
+
+            <h2 id="review-title">Revise seu pedido</h2>
+
+            <p>
+                Confira os doces escolhidos. Para combinar disponibilidade,
+                data, retirada ou entrega e observações, envie o pedido à confeitaria.
+            </p>
+
+            <div class="review-card" id="review-card"></div>
+
+            <div class="review-actions">
+
+                <button id="back-button" class="secondary" type="button">
+                    Voltar aos produtos
+                </button>
+
+                <a
+                    id="whatsapp-link"
+                    class="primary"
+                    href="https://wa.me/?text=Ol%C3%A1"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Continuar pelo WhatsApp
+                    <i data-lucide="arrow-up-right"></i>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+    <footer class="benefits" id="diferenciais">
+
+        <div class="shell benefits-inner" id="contato">
+
+            <div class="benefit">
+                <i data-lucide="heart-handshake"></i>
+                <span>
+                    Produtos frescos
+                    <br>
+                    e de qualidade
+                </span>
+            </div>
+
+            <div class="benefit">
+                <i data-lucide="heart"></i>
+                <span>
+                    Feito com amor
+                    <br>
+                    em cada detalhe
+                </span>
+            </div>
+
+            <div class="benefit">
+                <i data-lucide="truck"></i>
+                <span>
+                    Entrega no prazo
+                    <br>
+                    com todo cuidado
+                </span>
+            </div>
+
+            <div class="benefit">
+                <i data-lucide="headphones"></i>
+                <span>
+                    Atendimento
+                    <br>
+                    personalizado
+                </span>
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
