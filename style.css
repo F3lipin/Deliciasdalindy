@@ -274,6 +274,28 @@ h1 {
     gap: 15px;
 }
 
+.product-category + .product-category {
+    margin-top: 27px;
+}
+
+.category-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 12px;
+    color: #a96f78;
+    font-family: "Playfair Display", serif;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.category-title::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: var(--line);
+}
+
 .product {
     min-width: 0;
     text-align: center;
@@ -298,7 +320,11 @@ h1 {
     font-size: 12px;
     margin: 0 0 3px;
     font-weight: 700;
-    white-space: nowrap;
+    line-height: 1.35;
+    min-height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .price {
@@ -598,6 +624,7 @@ h1 {
 
     .product h3 {
         font-size: 10px;
+        min-height: 38px;
     }
 
     .product img {
