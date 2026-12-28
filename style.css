@@ -84,16 +84,6 @@ a:focus-visible {
     white-space: nowrap;
 }
 
-.brand-sub {
-    display: block;
-    text-align: center;
-    letter-spacing: 2.2px;
-    font-size: 6px;
-    font-weight: 700;
-    margin-top: 4px;
-    color: #b88a88;
-}
-
 .nav {
     display: flex;
     align-items: center;
